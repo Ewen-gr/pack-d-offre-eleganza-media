@@ -23,10 +23,10 @@ function voile(){
    float A=ti.x/ti.y;vec2 k=vec2(w.x/A,w.y);k=(k-vec2(R/A*.5,.5))/max(1.,R/A)*.92+.5;k.y=k.y;
    k=abs(mod(k,2.)-1.);k=vec2(1.)-k;k=abs(mod(k+1.,2.)-1.);
    vec3 col=texture2D(s,vec2(k.x,1.-k.y)).rgb;
-   float l=dot(plis(q+vec2(.02,0.))-h,vec2(1.))*2.6;col*=1.+l*.55;col+=vec3(1.,.86,.6)*g*.13;
+   float l=dot(plis(q+vec2(.02,0.))-h,vec2(1.))*2.6;col*=1.+l*.55;col+=vec3(.94,.96,1.)*g*.13;
    float v=smoothstep(1.05,.15,length((u-vec2(.5,.52))*vec2(1.05,1.25)));col*=mix(.92,.46,v);
    float al=smoothstep(-.0016,.0016,d);
-   col*=1.-.6*exp(-max(d,0.)*26.)*step(.001,p);col+=vec3(.95,.76,.42)*smoothstep(.0085,.006,d)*smoothstep(.0,.0025,d)*.75;
+   col*=1.-.6*exp(-max(d,0.)*26.)*step(.001,p);col+=vec3(.92,.92,.94)*smoothstep(.0085,.006,d)*smoothstep(.0,.0025,d)*.75;
    float om=(1.-al)*.72*exp(d*7.);
    gl_FragColor=vec4(col*al,al+om);}`;
   const S=(ty,x)=>{const o=gl.createShader(ty);gl.shaderSource(o,x);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},P=gl.createProgram();gl.attachShader(P,S(gl.VERTEX_SHADER,vs));gl.attachShader(P,S(gl.FRAGMENT_SHADER,fs));gl.linkProgram(P);gl.useProgram(P);
