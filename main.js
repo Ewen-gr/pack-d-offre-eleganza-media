@@ -55,8 +55,15 @@ function dorure(){const z=$('#nom');if(!z)return;const i=$('input',z),n=$('.nm',
 /* ---- la collection : un pan s'ouvre, les autres se referment ---- */
 function collection(){const z=$('.coll');if(!z)return;const L=$$('.pan',z),ouvre=i=>L.forEach((p,k)=>{p.classList.toggle('on',k===i);$('button',p).setAttribute('aria-expanded',k===i)});L.forEach((p,i)=>{$('button',p).addEventListener('click',()=>ouvre(i));if(matchMedia('(hover:hover) and (min-width:1000px)').matches){let t;p.addEventListener('pointerenter',()=>{t=setTimeout(()=>ouvre(i),130)});p.addEventListener('pointerleave',()=>clearTimeout(t))}})}
 
-function calcul(){const f=$('#f');if(!f)return;const i=s=>document.getElementById(s),eur=n=>n.toLocaleString('fr-FR')+' €';
-  const go=()=>{const[p,j]=i('of').value.split(',').map(Number),m=+i('ma').value,b=+i('bu').value,t=p+b*j,n=Math.ceil(t/m);i('mo').textContent=eur(m);i('bo').textContent=eur(b);i('nv').textContent=n;i('nt').textContent=(n>1?'ventes':'vente')+' de plus '+(p===290?'en six semaines':'par mois')+', et tout est remboursé.';i('de').textContent=`${eur(p)} d'accompagnement + ${eur(b*j)} de publicité = ${eur(t)}`;for(const r of $$('input[type=range]',f))r.style.setProperty('--v',(r.value-r.min)/(r.max-r.min)*100+'%')};f.addEventListener('input',go);go()}
+function budget(){const f=$('#f');if(!f)return;const i=s=>document.getElementById(s),eur=n=>n.toLocaleString('fr-FR')+'\u00a0€';
+  const go=()=>{const[p,j]=f.elements.of.value.split(',').map(Number),b=+i('bu').value,m=b*j,u=p===290;i('bo').textContent=eur(b);i('p1').textContent=eur(m);i('p2').textContent=eur(p);i('t1').textContent='à '+(p>=450?'Facebook, Instagram et Google':'Facebook et Instagram')+(u?', pour quatre semaines':', par mois');i('t2').textContent='à Eleganza Media, '+(u?'une fois':'par mois');i('b1').style.setProperty('--p',m);i('b2').style.setProperty('--p',p);const r=i('bu');r.style.setProperty('--v',(r.value-r.min)/(r.max-r.min)*100+'%')};f.addEventListener('input',go);go();return n=>{f.elements.of[n].checked=true;go()}}
+/* ---- les quatre cartons sur la table ---- */
+function table(choix){const z=$('.main');if(!z)return;const L=$$('.cz',z),F=$$('.fz');let k=0;
+  const va=(n,foc)=>{const N=L.length;k=(n+N)%N;L.forEach((c,i)=>{let d=(i-k+N)%N;if(d>N/2)d-=N;c.style.setProperty('--d',d);c.style.setProperty('--z',Math.abs(d));c.classList.toggle('on',!d);c.setAttribute('aria-selected',!d);c.tabIndex=d?-1:0;F[i].classList.toggle('on',!d)});if(foc)L[k].focus();choix&&choix(k)};
+  let x0=null,glisse=false;z.addEventListener('pointerdown',e=>{x0=e.clientX;glisse=false});addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>46){glisse=true;va(k+(d<0?1:-1))}});
+  L.forEach((c,i)=>c.addEventListener('click',()=>{if(glisse){glisse=false;return}va(i)}));z.addEventListener('keydown',e=>{const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(s){e.preventDefault();va(k+s,true)}});va(0)}
+/* ---- le fil des six semaines ---- */
+function fil(){const z=$('.fil ol');if(!z)return;const L=$$('li',z),f=()=>{const r=z.getBoundingClientRect(),p=calme?1:clamp((innerHeight*.86-r.top)/(r.height+innerHeight*.36),0,1);z.style.setProperty('--f',p);L.forEach((l,i)=>l.classList.toggle('ok',p>=i/L.length+.01))};addEventListener('scroll',f,{passive:true});f()}
 const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});$$('.rv').forEach(e=>o.observe(e));
-voile();carton();dorure();collection();calcul();
+for(const f of[voile,carton,dorure,collection,()=>table(budget()),fil])try{f()}catch(e){}
 })();
