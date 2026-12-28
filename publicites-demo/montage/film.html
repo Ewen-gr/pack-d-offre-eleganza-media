@@ -49,5 +49,6 @@ async k(t){const B='#5b1224';
   ligne('Blanche Kervel',540,1290,142,'G',t,7.3,20,{al:'c',d:.025});ligne('Robes de mariée, Lorient',540,1418,58,'G',t,7.95,20,{al:'c',d:.01});ligne('Choisissez votre samedi en ligne',540,1500,58,'G',t,8.2,20,{al:'c',d:.01})}
  if(t>6.95&&t<7.65){const p=seg(t,6.95,7.65),X=mix(-900,1980,p);const g=x.createLinearGradient(X-800,0,X+800,300);g.addColorStop(0,'rgba(255,253,248,0)');g.addColorStop(.35,'rgba(255,253,248,.96)');g.addColorStop(.65,'rgba(255,253,248,.96)');g.addColorStop(1,'rgba(255,253,248,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}}
 };
-async function rendu(k,t,q){await document.fonts.ready;x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,W,H);await F[k](t);return document.getElementById('c').toDataURL('image/jpeg',q||.92).split(',')[1]}
+function marque(k,t){const[n,f,fin,c]={l:['Maison Lindell','C',9.3],o:['Orsel','T',7.05],k:['Blanche Kervel','G',7.1]}[k];const a=Math.min(seg(t,0,.25),1-seg(t,fin-.2,fin));if(a<=0)return;x.save();x.globalAlpha=a;x.font=`58px ${f}`;x.textAlign='center';x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.75)';x.shadowBlur=22;x.fillText(n,540,215);x.fillText(n,540,215);x.restore()}
+async function rendu(k,t,q){await document.fonts.ready;x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,W,H);await F[k](t);marque(k,t);return document.getElementById('c').toDataURL('image/jpeg',q||.92).split(',')[1]}
 </script>
